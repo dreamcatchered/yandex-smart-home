@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Настройки — Яндекс Умный дом</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page__header">
+      <img src="icons/icon48.png" alt="" class="page__logo">
+      <div class="page__head-text">
+        <h1>Настройки</h1>
+        <p class="muted">Яндекс Умный дом · расширение для браузера</p>
+      </div>
+    </header>
+
+    <!-- ====== СТАТУС ПОДКЛЮЧЕНИЯ ====== -->
+    <section class="card" id="status-card">
+      <div class="status">
+        <div class="status__indicator" id="status-indicator"></div>
+        <div class="status__text">
+          <b id="status-title">Загрузка…</b>
+          <span class="muted" id="status-sub"></span>
+        </div>
+        <div class="status__actions">
+          <button class="btn btn-secondary btn-sm" id="reconnect-btn" hidden>Переподключить</button>
+          <button class="btn btn-primary" id="connect-btn" hidden>Подключить</button>
+          <button class="btn btn-danger btn-sm" id="logout-btn" hidden>Выйти</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== УСТРОЙСТВА ====== -->
+    <section class="card" id="devices-card" hidden>
+      <div class="card__head">
+        <h2>Устройства</h2>
+        <span class="muted" id="devices-count"></span>
+      </div>
+      <p class="muted hint">
+        Снимите галочку, чтобы скрыть устройство из попапа. Само устройство в Яндексе останется без изменений.
+      </p>
+      <div class="rooms-list" id="rooms-list"></div>
+    </section>
+
+    <!-- ====== ПОДДЕРЖКА ====== -->
+    <section class="card card--donate">
+      <div class="donate">
+        <div class="donate__icon" id="heart-icon"></div>
+        <div class="donate__body">
+          <h2>Поддержать автора</h2>
+          <p class="muted">
+            Расширение бесплатное и сделано в свободное время. Если оно вам пригодилось — можно угостить кофе или поставить звезду на GitHub. Это очень мотивирует продолжать.
+          </p>
+          <div class="donate__links">
+            <a class="btn btn-primary" href="https://pay.dreampartners.online/donate" target="_blank" rel="noopener">
+              <span id="don-heart"></span>
+              Поддержать
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/dreamcatchered" target="_blank" rel="noopener">
+              <span id="don-gh"></span>
+              GitHub @dreamcatchered
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page__footer">
+      <a href="onboarding.html" class="muted">Открыть мастер настройки заново</a>
+    </footer>
+  </div>
+
+  <!-- Шаблон строки устройства -->
+  <template id="tpl-device-row">
+    <div class="device-row">
+      <div class="device-row__icon"></div>
+      <div class="device-row__main">
+        <div class="device-row__name"></div>
+        <div class="device-row__type muted"></div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" checked>
+        <span class="switch__slider"></span>
+      </label>
+    </div>
+  </template>
+
+  <script src="icons.js"></script>
+  <script src="api.js"></script>
+  <script src="device-meta.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

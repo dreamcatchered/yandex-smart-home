@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Подключение умного дома</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <div class="wizard">
+    <div class="wizard__progress">
+      <div class="wizard__progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- ============== ШАГ 1: ПРИВЕТСТВИЕ ============== -->
+    <section class="step is-active" data-step="1">
+      <div class="step__art">
+        <img src="icons/icon128.png" alt="" class="step__logo">
+      </div>
+      <h1 class="step__title">Привет!</h1>
+      <p class="step__lead">
+        Это расширение даёт вам управление умным домом Яндекса прямо из браузера.<br>
+        Никаких сторонних серверов — всё работает локально через официальное API Яндекса.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <span class="feature__icon" id="ft-1"></span>
+          <div>
+            <b>Все ваши устройства</b>
+            <p>лампы, розетки, чайники, термостаты — в одном попапе</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span class="feature__icon" id="ft-2"></span>
+          <div>
+            <b>Сценарии в один клик</b>
+            <p>«Доброе утро», «Спокойной ночи» и любые ваши</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span class="feature__icon" id="ft-3"></span>
+          <div>
+            <b>Конфиденциально</b>
+            <p>токен хранится только на вашем компьютере</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step__actions">
+        <button class="btn btn-primary btn-lg" data-next>Начать настройку →</button>
+      </div>
+    </section>
+
+    <!-- ============== ШАГ 2: ОБЪЯСНЕНИЕ OAUTH ============== -->
+    <section class="step" data-step="2">
+      <span class="step__num">Шаг 1 из 3</span>
+      <h1 class="step__title">Создадим приложение в Яндексе</h1>
+      <p class="step__lead">
+        Чтобы расширение могло общаться с вашим умным домом, Яндекс требует одноразовую регистрацию OAuth-приложения. Это бесплатно и занимает 2 минуты.
+      </p>
+
+      <div class="warn">
+        <span class="warn__icon" id="warn-icon"></span>
+        <div>
+          <b>Важно:</b> регистрируйте приложение строго по ссылке ниже.
+          Если зайти в Яндекс OAuth обычным путём и нажать «Создать приложение» внутри кабинета — Яндекс отправит вас не в ту форму и нужных доступов в списке не будет.
+        </div>
+      </div>
+
+      <div class="step__actions step__actions--split">
+        <button class="btn btn-secondary" data-prev>← Назад</button>
+        <a class="btn btn-primary btn-lg" href="https://oauth.yandex.ru/client/new" target="_blank" rel="noopener" id="open-yandex-link">
+          <span id="ic-ext"></span>
+          Открыть Яндекс OAuth
+        </a>
+      </div>
+      <p class="hint">После открытия страницы Яндекса вернитесь сюда и переходите дальше.</p>
+      <div class="step__actions">
+        <button class="btn btn-link" data-next>Я открыл страницу, дальше →</button>
+      </div>
+    </section>
+
+    <!-- ============== ШАГ 3: ЗАПОЛНЕНИЕ ФОРМЫ ============== -->
+    <section class="step" data-step="3">
+      <span class="step__num">Шаг 2 из 3</span>
+      <h1 class="step__title">Заполните форму в Яндексе</h1>
+
+      <ol class="form-steps">
+        <li>
+          <b>Сервис</b> — любое название, например «Умный дом дома».
+        </li>
+        <li>
+          <b>Платформы</b> — отметьте только <span class="pill">Веб-сервисы</span>.<br>
+          Все остальные (Мобильные, СмартТВ, Алиса) — <b>не нужны</b>.
+        </li>
+        <li>
+          <b>Redirect URI</b> — вставьте этот адрес:
+          <div class="copy-row">
+            <code id="redirect-uri">…</code>
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-redirect">Скопировать</button>
+          </div>
+        </li>
+        <li>
+          <b>Доступ к данным.</b><br>
+          Сверху Яндекс предлагает «<i>Для авторизации пользователей</i>» и «<i>Для получения данных и разрешений…</i>» — <span class="danger-text">это не нужно</span>, ничего там не отмечайте.
+          <br><br>
+          Пролистайте ниже и найдите раздел <span class="pill pill-accent">Яндекс Умный дом</span> — отметьте два доступа:
+          <div class="scopes">
+            <div class="scope"><code>iot:view</code><span>просмотр устройств</span></div>
+            <div class="scope"><code>iot:control</code><span>управление устройствами</span></div>
+          </div>
+        </li>
+        <li>
+          Внизу нажмите <b>Создать приложение</b>.
+        </li>
+        <li>
+          На странице созданного приложения наверху скопируйте <b>ClientID</b>.
+        </li>
+      </ol>
+
+      <div class="step__actions step__actions--split">
+        <button class="btn btn-secondary" data-prev>← Назад</button>
+        <button class="btn btn-primary btn-lg" data-next>У меня есть ClientID →</button>
+      </div>
+    </section>
+
+    <!-- ============== ШАГ 4: ПОДКЛЮЧЕНИЕ ============== -->
+    <section class="step" data-step="4">
+      <span class="step__num">Шаг 3 из 3</span>
+      <h1 class="step__title">Подключение</h1>
+      <p class="step__lead">
+        Вставьте ClientID — Яндекс откроет окно авторизации, расширение получит токен и сохранит его локально.
+      </p>
+
+      <label class="field">
+        <span class="field__label">Client ID</span>
+        <input type="text" id="client-id" autocomplete="off" spellcheck="false" placeholder="например, a1b2c3d4e5f6...">
+      </label>
+
+      <div class="step__actions step__actions--split">
+        <button class="btn btn-secondary" data-prev>← Назад</button>
+        <button class="btn btn-primary btn-lg" id="connect-btn">Подключить через Яндекс</button>
+      </div>
+      <p class="status-line" id="status"></p>
+
+      <details class="fallback">
+        <summary>Что-то не получилось? Вставить токен вручную</summary>
+        <p class="muted">
+          Если у вас уже есть OAuth-токен (например, полученный через curl) — вставьте его здесь.
+        </p>
+        <label class="field">
+          <span class="field__label">OAuth токен</span>
+          <input type="password" id="manual-token" autocomplete="off" spellcheck="false" placeholder="AQAAAA...">
+        </label>
+        <button class="btn btn-secondary" id="save-token-btn">Сохранить токен</button>
+      </details>
+    </section>
+
+    <!-- ============== ШАГ 5: ГОТОВО ============== -->
+    <section class="step" data-step="5">
+      <div class="step__art step__art--success">
+        <div class="success-circle">
+          <span id="check-icon"></span>
+        </div>
+      </div>
+      <h1 class="step__title">Готово 🎉</h1>
+      <p class="step__lead" id="success-lead">
+        Расширение подключено к вашему умному дому.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <span class="feature__icon" id="ft-2-1"></span>
+          <div>
+            <b>Откройте попап</b>
+            <p>Нажмите на иконку расширения в верхней панели браузера</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span class="feature__icon" id="ft-2-2"></span>
+          <div>
+            <b>Закрепите расширение</b>
+            <p>Чтобы иконка всегда была под рукой, прикрепите её через меню расширений</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="donate-card">
+        <div class="donate-card__heart" id="heart-icon"></div>
+        <div>
+          <b>Понравилось расширение?</b>
+          <p>Оно сделано в свободное время. Если хочется отблагодарить автора — можно угостить кофе или оставить звезду на GitHub.</p>
+          <div class="donate-card__links">
+            <a class="btn btn-primary btn-sm" href="https://pay.dreampartners.online/donate" target="_blank" rel="noopener">
+              <span id="don-heart"></span>
+              Поддержать автора
+            </a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/dreamcatchered" target="_blank" rel="noopener">
+              <span id="don-gh"></span>
+              GitHub @dreamcatchered
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step__actions">
+        <button class="btn btn-primary btn-lg" id="open-settings-btn">Открыть настройки и устройства</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="icons.js"></script>
+  <script src="api.js"></script>
+  <script src="onboarding.js"></script>
+</body>
+</html>

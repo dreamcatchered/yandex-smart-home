@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Яндекс Умный дом",
+  "short_name": "Умный дом",
+  "version": "0.1.0",
+  "description": "Управление устройствами Яндекс Умного дома прямо из браузера.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Умный дом",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage", "identity"],
+  "host_permissions": [
+    "https://api.iot.yandex.net/*",
+    "https://oauth.yandex.ru/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
